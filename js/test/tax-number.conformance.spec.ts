@@ -7,6 +7,7 @@ type Parse = { office?: string; number?: string; checkDigit?: string };
 type Vec = {
   input: string;
   country: string;
+  state?: string;
   isValid?: boolean;
   code?: string;
   normalized?: string;
@@ -20,7 +21,7 @@ const vectors: Vec[] = JSON.parse(
 describe('tax number conformance', () => {
   for (const v of vectors) {
     it(`tax_number: ${v.input} (${v.country})`, () => {
-      const options = { country: v.country };
+      const options = { country: v.country, state: v.state };
       const r = TaxNumber.validate(v.input, options);
       if (v.isValid !== undefined) expect(r.ok).toBe(v.isValid);
       if (v.code !== undefined) expect(r.ok ? undefined : r.issues[0].code).toBe(v.code);

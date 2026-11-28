@@ -15,4 +15,9 @@ export interface TaxNumberInfo {
   number: string;
   // The final digit, the Luhn check digit over all nine.
   checkDigit: string;
+  // Germany only: the state (ISO 3166-2:DE code without "DE-") the number
+  // belongs to. For Austria absent. `office` is then the four-digit
+  // Bundesfinanzamtsnummer and `number` the nine digits after it (the format
+  // key 0, district, serial number and check digit).
+  state?: string;
 }

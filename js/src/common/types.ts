@@ -19,8 +19,9 @@ export type IssueCode =
   | 'vatEmpty' | 'vatBadFormat' | 'vatBadChecksum' | 'vatUnknownCountry' | 'vatAmbiguousCountry'
   | 'ssnEmpty' | 'ssnBadChars' | 'ssnBadLength' | 'ssnBadSerial' | 'ssnBadChecksum' | 'ssnUnknownCountry'
   | 'companyRegisterEmpty' | 'companyRegisterBadFormat' | 'companyRegisterBadChecksum' | 'companyRegisterUnknownCountry'
-  | 'taxNumberEmpty' | 'taxNumberBadChars' | 'taxNumberBadLength' | 'taxNumberBadChecksum' | 'taxNumberUnknownCountry'
-  | 'genderEmpty' | 'genderUnknown';
+  | 'taxNumberEmpty' | 'taxNumberBadChars' | 'taxNumberBadLength' | 'taxNumberBadChecksum' | 'taxNumberUnknownCountry' | 'taxNumberBadFormat'
+  | 'genderEmpty' | 'genderUnknown'
+  | 'smallBusinessIdEmpty' | 'smallBusinessIdBadFormat';
 
 export interface ValidationIssue { readonly code: IssueCode; readonly message: string }
 export interface Suggestion { readonly value: string; readonly reason: string }

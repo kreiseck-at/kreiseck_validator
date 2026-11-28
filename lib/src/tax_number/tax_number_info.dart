@@ -5,6 +5,7 @@ class TaxNumberInfo {
     required this.office,
     required this.number,
     required this.checkDigit,
+    this.state,
   });
 
   /// The two-digit Finanzamt number the account was opened at.
@@ -24,4 +25,10 @@ class TaxNumberInfo {
 
   /// The final digit, the Luhn check digit over all nine.
   final String checkDigit;
+
+  /// Germany only: the state (ISO 3166-2:DE code without `DE-`) the number
+  /// belongs to; null for Austria. [office] is then the four-digit
+  /// Bundesfinanzamtsnummer and [number] the nine digits after it (the format
+  /// key 0, district, serial number and check digit).
+  final String? state;
 }

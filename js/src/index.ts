@@ -30,6 +30,7 @@ export { Iccid } from './iccid/index';
 export type { IccidInfo } from './iccid/types';
 export { VoucherCode } from './voucher-code/index';
 export { Gender } from './gender/index';
+export { SmallBusinessId } from './small-business-id/index';
 export type { GenderCode, GenderLocale, GenderOption } from './gender/index';
 export { MacAddress } from './mac-address/index';
 export type { MacInfo, MacNotation, MacFormatOptions, MacAddressType } from './mac-address/types';

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.16.0
+
+**Tax number Germany.** `TaxNumber` now takes `country: 'DE'`: the 13-digit
+ELSTER format and the printed state formats (`FFF/BBB/UUUUP`, `FF/BBB/UUUUP`,
+Hessen `0FF/BBB/UUUUP`, NRW `FFF/BBBB/UUUP`). New option `state` (ISO 3166-2:DE
+code without `DE-`, e.g. `BY`): required for the state formats, optional for
+the 13-digit form where it is checked against the number. `normalize` returns
+the 13-digit ELSTER form, `format` the state format, `parse` adds `state`.
+The check digit follows the method of each state (11er, 2er, modified 11er,
+Berlin A/B), formal rules (fifth digit 0, district, NRW serial) included; the
+source is named in `tax_number_de`. Whether the Finanzamt number exists is not
+checked. New issue code `taxNumberBadFormat`.
+
+**Small-business ID.** New `SmallBusinessId`: the EU small-business
+identification number `AT-<middle>-EX` (two-letter prefix, 1 to 20 characters
+A-Z/0-9, suffix `-EX`, upper-case only). `isValid`, `validate`, `normalize`,
+`country`. New issue codes `smallBusinessIdEmpty`, `smallBusinessIdBadFormat`.
+Dart and JS identical, vectors in `test/vectors/tax_number.json` and
+`test/vectors/small_business_id.json`.
+
 ## 0.15.0
 
 **Gender.** New `Gender`: the five values of the Austrian civil register

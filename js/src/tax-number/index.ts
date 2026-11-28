@@ -5,10 +5,15 @@ import type { FieldDescriptor } from '../common/field';
 import { luhnOk } from '../common/luhn';
 import { prepare } from '../common/partial';
 import type { TaxNumberInfo } from './types';
+import { validateDe, formatDe } from './de';
+import type { DeState } from './de';
 
 // Validation, normalization, formatting and parsing of tax numbers.
 //
-// Austria only in this release. `country` is required so other countries can
+// Austria and Germany. For Germany see ./de.ts (ELSTER format and state
+// formats, check digits per state, source named there).
+//
+// Austria below: `country` is required so other countries can
 // be added without a breaking rename -- a bare tax number is meaningless
 // without knowing whose it is.
 //
@@ -24,7 +29,10 @@ import type { TaxNumberInfo } from './types';
 //
 // The Finanzamt number is reported by parse but never rejected.
 
-export interface TaxNumberOptions { country: string }
+// `state` (ISO 3166-2:DE code, e.g. 'BY') is only read for Germany: it is
+// required for the short state formats (FFF/BBB/UUUUP ...) and optional for the
+// 13-digit ELSTER format, where it is checked against the number.
+export interface TaxNumberOptions { country: string; state?: string }
 export interface TaxNumberFieldOptions { country?: string }
 
 const SEPARATORS_RE = /[\s./-]/g;
@@ -34,8 +42,28 @@ function isAustria(country: string | undefined): boolean {
   return country !== undefined && country.toUpperCase() === 'AT';
 }
 
-// Validates input for the given country, returning the nine bare digits.
+function isGermany(country: string | undefined): boolean {
+  return country !== undefined && country.toUpperCase() === 'DE';
+}
+
+// Validates a German number; the result carries the 13-digit ELSTER form.
+function validateGermany(input: string, o: TaxNumberOptions): { r: ValidationResult; state?: DeState } {
+  const compact = input.replace(SEPARATORS_RE, '');
+  if (compact.length === 0) {
+    return { r: invalid('taxNumberEmpty', 'Tax number is empty.') };
+  }
+  if (!DIGITS_RE.test(compact)) {
+    return { r: invalid('taxNumberBadChars', 'Tax number must be digits only.') };
+  }
+  const d = validateDe(compact, o.state);
+  if (!d.ok) return { r: invalid(d.code, d.message) };
+  return { r: valid(d.elster13), state: d.state };
+}
+
+// Validates input for the given country, returning the nine bare digits
+// (Austria) or the 13-digit ELSTER form (Germany).
 function validate(input: string, o: TaxNumberOptions): ValidationResult {
+  if (isGermany(o.country)) return validateGermany(input, o).r;
   if (!isAustria(o.country)) {
     return invalid('taxNumberUnknownCountry', 'No tax-number rules for this country.');
   }
@@ -60,15 +88,22 @@ function isValid(input: string, o: TaxNumberOptions): boolean {
   return validate(input, o).ok;
 }
 
-// Returns the nine bare digits. Throws FormatError if invalid.
+// Returns the nine bare digits (Germany: the 13-digit ELSTER form). Throws
+// FormatError if invalid.
 function normalize(input: string, o: TaxNumberOptions): string {
   const r = validate(input, o);
   if (!r.ok) throw new FormatError(r.issues[0].message);
   return r.normalized;
 }
 
-// Returns the conventional 12-345/6789 form. Throws FormatError if invalid.
+// Returns the conventional 12-345/6789 form (Germany: the printed state form,
+// e.g. 198/815/08152). Throws FormatError if invalid.
 function format(input: string, o: TaxNumberOptions): string {
+  if (isGermany(o.country)) {
+    const { r, state } = validateGermany(input, o);
+    if (!r.ok) throw new FormatError(r.issues[0].message);
+    return formatDe(r.normalized, state!);
+  }
   const n = normalize(input, o);
   return `${n.substring(0, 2)}-${n.substring(2, 5)}/${n.substring(5)}`;
 }
@@ -85,6 +120,12 @@ function tryFormat(input: string, o: TaxNumberOptions): string | null {
 
 // Parses input into a TaxNumberInfo, or null when it is not valid.
 function parse(input: string, o: TaxNumberOptions): TaxNumberInfo | null {
+  if (isGermany(o.country)) {
+    const { r, state } = validateGermany(input, o);
+    if (!r.ok) return null;
+    const n = r.normalized;
+    return { office: n.substring(0, 4), number: n.substring(4), checkDigit: n[12], state };
+  }
   const r = validate(input, o);
   if (!r.ok) return null;
   const n = r.normalized;
@@ -94,6 +135,16 @@ function parse(input: string, o: TaxNumberOptions): TaxNumberInfo | null {
 // Describes a tax-number input field. maxLength is the length of the formatted
 // text, separators included.
 function fieldDescriptor(o: TaxNumberFieldOptions = {}): FieldDescriptor {
+  if (isGermany(o.country)) {
+    return {
+      keyboard: 'digits',
+      autofill: null,
+      capitalization: 'none',
+      maxLength: 13,
+      example: null,
+      allowedChars: '0-9/-',
+    };
+  }
   if (!isAustria(o.country)) {
     return {
       keyboard: 'digits',
@@ -117,7 +168,10 @@ function fieldDescriptor(o: TaxNumberFieldOptions = {}): FieldDescriptor {
 // Formats partially typed input: non-digits dropped, the - and / re-inserted
 // as soon as enough digits exist, capped at nine digits. Never throws.
 function formatPartial(input: string, o: TaxNumberFieldOptions = {}): string {
-  const s = prepare(input, fieldDescriptor(o), { separators: '/-', maxSignificant: 9 });
+  const s = prepare(input, fieldDescriptor(o), {
+    separators: '/-',
+    maxSignificant: isGermany(o.country) ? 13 : 9,
+  });
   if (!isAustria(o.country)) return s;
   if (s.length <= 2) return s;
   if (s.length <= 5) return `${s.substring(0, 2)}-${s.substring(2)}`;

@@ -94,8 +94,11 @@ are named parameters, identical across all methods of a type.
 - `CompanyRegister({required String country})` — AT only; check letter from the
   digits zero-padded to six, weights 6,4,14,15,10,1, mod 17, into a 17-letter
   table. The only type whose `normalize` does not upper-case.
-- `TaxNumber({required String country})` — AT only; Luhn over nine digits,
+- `TaxNumber({required String country, String? state})` — AT and DE (DE: ELSTER 13 digits or state format with `state`, check digit per state); AT: Luhn over nine digits,
   formatted `12-345/6789`. The Finanzamt number is reported, never rejected.
+
+- `SmallBusinessId` — EU small-business ID `AT-<A-Z0-9, 1-20>-EX`, upper-case only, no check digit;
+  `country(input)` gives the prefix.
 
 ### Input fields (TypeScript: `@kreiseck/validator/dom`)
 
