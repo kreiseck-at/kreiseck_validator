@@ -1,5 +1,6 @@
 [
-  {"input": "98-123/4560", "country": "AT", "isValid": true, "normalized": "981234560", "format": "98-123/4560", "parse": {"office": "98", "number": "1234560", "checkDigit": "0"}},
+  {"input": "98-123/4560", "country": "AT", "isValid": true, "normalized": "981234560", "format": "98-123/4560",
+   "parse": {"office": "98", "number": "1234560", "checkDigit": "0"}},
   {"input": "981234560", "country": "AT", "isValid": true, "normalized": "981234560", "format": "98-123/4560"},
   {"input": "98 123 4560", "country": "AT", "isValid": true, "normalized": "981234560"},
   {"input": "98.123.4560", "country": "AT", "isValid": true, "normalized": "981234560"},
@@ -74,5 +75,11 @@
   {"input": "2293099912340", "country": "DE", "isValid": false, "code": "taxNumberBadFormat"},
   {"input": "2293000012340", "country": "DE", "isValid": false, "code": "taxNumberBadFormat"},
   {"input": "5133045670007", "country": "DE", "isValid": false, "code": "taxNumberBadFormat"},
-  {"input": "9100099999999", "country": "DE", "isValid": false, "code": "taxNumberBadFormat"}
+  {"input": "9100099999999", "country": "DE", "isValid": false, "code": "taxNumberBadFormat"},
+  {"input": "2711023405670", "country": "DE", "isValid": false, "code": "taxNumberBadChecksum"},
+  {"input": "1122031201232", "country": "DE", "isValid": true, "normalized": "1122031201232", "format": "22/312/01232"},
+  {"input": "1122031201237", "country": "DE", "isValid": true, "normalized": "1122031201237", "format": "22/312/01237"},
+  {"input": "2711023405670", "country": "DE", "isValid": false, "code": "taxNumberBadChecksum"},
+  {"input": "1122031201232", "country": "DE", "isValid": true, "normalized": "1122031201232", "format": "22/312/01232"},
+  {"input": "1122031201237", "country": "DE", "isValid": true, "normalized": "1122031201237", "format": "22/312/01237"}
 ]

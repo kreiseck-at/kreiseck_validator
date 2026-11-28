@@ -122,9 +122,11 @@ int _pruefziffer2er(String d) {
   return (10 - (s % 10)) % 10;
 }
 
-// Modifiziertes 11er-Verfahren (6.4): Rheinland-Pfalz. Ist die Summe durch 10
-// teilbar, nennt die Quelle den Fall nicht; dann gilt P = 0 (wie beim
-// 2er-Verfahren).
+// Modifiziertes 11er-Verfahren (6.4): Rheinland-Pfalz. Die Pruefziffer ist
+// die Differenz zur "naechst hoeheren durch 10 teilbaren Zahl". Ist die Summe
+// selbst durch 10 teilbar, ergibt das woertlich 10; nach 6.1 (mehrstellige
+// Pruefziffer) wird eine solche Nummer nicht vergeben, sie ist also ungueltig.
+// Eine Sonderregel P = 0 steht nur beim 2er-Verfahren (6.5), nicht hier.
 int _pruefzifferRp(String d) {
   var s = 0;
   for (var i = 0; i < 12; i++) {
@@ -132,7 +134,7 @@ int _pruefzifferRp(String d) {
     if (p >= 10) p = (p % 10) + 1;
     s += p;
   }
-  return (10 - (s % 10)) % 10;
+  return 10 - (s % 10);
 }
 
 // Berlin (7.2): je Bundesfinanzamtsnummer Verfahren A oder B, teils nach
@@ -185,8 +187,9 @@ const Map<String, (String, List<List<int>>)> _berlin = {
   '1198': ('B', []),
 };
 
-// Erlaubte Pruefziffern; zwei, wenn die Quelle das Berlin-Verfahren fuer eine
-// Bundesfinanzamtsnummer nicht festlegt (dann wird nie zu Unrecht abgelehnt).
+// Erlaubte Pruefziffern; zwei, wenn die Berlin-Tabelle der Quelle (7.2) die
+// Bundesfinanzamtsnummer nicht kennt: dann gilt Verfahren A oder B (nie zu
+// Unrecht ablehnen).
 List<int> _pruefziffern(String d, String state) {
   switch (state) {
     case 'BW':

@@ -11,7 +11,10 @@ the 13-digit ELSTER form, `format` the state format, `parse` adds `state`.
 The check digit follows the method of each state (11er, 2er, modified 11er,
 Berlin A/B), formal rules (fifth digit 0, district, NRW serial) included; the
 source is named in `tax_number_de`. Whether the Finanzamt number exists is not
-checked. New issue code `taxNumberBadFormat`.
+checked. Rheinland-Pfalz numbers whose digit sum is divisible by 10 are
+invalid (the source yields a two-digit check digit, chapter 6.1). Berlin
+offices missing from the source's method table accept method A or B.
+New issue code `taxNumberBadFormat`.
 
 **Small-business ID.** New `SmallBusinessId`: the EU small-business
 identification number `AT-<middle>-EX` (two-letter prefix, 1 to 20 characters

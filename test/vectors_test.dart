@@ -62,12 +62,10 @@ FieldDescriptor _descriptorFor(String type, Map<String, Object?> o) =>
           notation: _notation(o['notation'] as String?),
           upperCase: o['upperCase'] as bool? ?? false,
         ),
-      'postal_code' =>
-        PostalCode.fieldDescriptor(country: o['country'] as String?),
+      'postal_code' => PostalCode.fieldDescriptor(country: o['country'] as String?),
       'license_plate' =>
         LicensePlate.fieldDescriptor(country: o['country'] as String?),
-      'phone' =>
-        Phone.fieldDescriptor(country: _country(o['country'] as String?)),
+      'phone' => Phone.fieldDescriptor(country: _country(o['country'] as String?)),
       'bic' => Bic.fieldDescriptor(),
       'gtin' => Gtin.fieldDescriptor(),
       'vat_id' => VatId.fieldDescriptor(country: o['country'] as String?),
@@ -108,8 +106,8 @@ String _partialFor(String type, String input, Map<String, Object?> o) =>
       'vat_id' => VatId.formatPartial(input, country: o['country'] as String?),
       'social_security' => SocialSecurityNumber.formatPartial(input,
           country: o['country'] as String?),
-      'company_register' =>
-        CompanyRegister.formatPartial(input, country: o['country'] as String?),
+      'company_register' => CompanyRegister.formatPartial(input,
+          country: o['country'] as String?),
       'tax_number' =>
         TaxNumber.formatPartial(input, country: o['country'] as String?),
       'email' => Email.formatPartial(input),
@@ -160,14 +158,13 @@ void main() {
       final input = c['input']! as String;
       final country = c['country']! as String;
       final state = c['state'] as String?;
-      _check(
-          'tax_number',
-          c,
+      _check('tax_number', c,
           () => TaxNumber.validate(input, country: country, state: state),
           () => TaxNumber.format(input, country: country, state: state));
       if (c.containsKey('parse')) {
         test('tax_number parse: $input', () {
-          final info = TaxNumber.parse(input, country: country, state: state)!;
+          final info =
+              TaxNumber.parse(input, country: country, state: state)!;
           final p = c['parse']! as Map<String, Object?>;
           expect(info.office, p['office']);
           expect(info.number, p['number']);
@@ -181,9 +178,7 @@ void main() {
     for (final c in _load('social_security.json')) {
       final input = c['input']! as String;
       final country = c['country']! as String;
-      _check(
-          'social_security',
-          c,
+      _check('social_security', c,
           () => SocialSecurityNumber.validate(input, country: country),
           () => SocialSecurityNumber.format(input, country: country));
       if (c.containsKey('parse')) {
@@ -209,9 +204,7 @@ void main() {
     for (final c in _load('company_register.json')) {
       final input = c['input']! as String;
       final country = c['country']! as String;
-      _check(
-          'company_register',
-          c,
+      _check('company_register', c,
           () => CompanyRegister.validate(input, country: country),
           () => CompanyRegister.format(input, country: country));
       if (c.containsKey('parse')) {
@@ -389,10 +382,8 @@ void main() {
           if (p.containsKey('checkDigitValid')) {
             expect(info.checkDigitValid, p['checkDigitValid']);
           }
-          if (p.containsKey('modelYear'))
-            expect(info.modelYear, p['modelYear']);
-          if (p.containsKey('plantCode'))
-            expect(info.plantCode, p['plantCode']);
+          if (p.containsKey('modelYear')) expect(info.modelYear, p['modelYear']);
+          if (p.containsKey('plantCode')) expect(info.plantCode, p['plantCode']);
         });
       }
     }
