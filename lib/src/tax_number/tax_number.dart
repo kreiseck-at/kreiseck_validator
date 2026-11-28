@@ -3,11 +3,13 @@ import '../common/issue_code.dart';
 import '../common/luhn.dart';
 import '../common/partial_format.dart';
 import '../common/validation_result.dart';
+import 'tax_number_de.dart';
 import 'tax_number_info.dart';
 
 /// Validation, normalization, formatting and parsing of tax numbers.
 ///
-/// Austria only in this release. [country] is required so other countries can
+/// Austria and Germany (see `tax_number_de.dart` for the German formats, check
+/// digits per state and the source). [country] is required so other countries can
 /// be added without a breaking rename — a bare tax number is meaningless
 /// without knowing whose it is.
 ///
@@ -29,9 +31,45 @@ class TaxNumber {
   static final RegExp _separators = RegExp(r'[\s./-]');
   static final RegExp _digitsOnly = RegExp(r'^[0-9]+$');
 
+  /// Validates a German number; the result carries the 13-digit ELSTER form.
+  static (ValidationResult, String?) _validateGermany(
+      String input, String? state) {
+    final compact = input.replaceAll(_separators, '');
+    if (compact.isEmpty) {
+      return (
+        const Invalid([
+          ValidationIssue(IssueCode.taxNumberEmpty, 'Tax number is empty.')
+        ]),
+        null
+      );
+    }
+    if (!_digitsOnly.hasMatch(compact)) {
+      return (
+        const Invalid([
+          ValidationIssue(
+              IssueCode.taxNumberBadChars, 'Tax number must be digits only.')
+        ]),
+        null
+      );
+    }
+    final d = validateDe(compact, state);
+    if (d.elster13 == null) {
+      return (Invalid([ValidationIssue(d.code!, d.message!)]), null);
+    }
+    return (Valid(d.elster13!), d.state);
+  }
+
   /// Validates [input] for [country], returning [Valid] with the nine bare
-  /// digits.
-  static ValidationResult validate(String input, {required String country}) {
+  /// digits (Germany: the 13-digit ELSTER form).
+  ///
+  /// [state] (ISO 3166-2:DE code, e.g. `BY`) is only read for Germany: it is
+  /// required for the short state formats (`FFF/BBB/UUUUP` ...) and optional
+  /// for the 13-digit ELSTER format, where it is checked against the number.
+  static ValidationResult validate(String input,
+      {required String country, String? state}) {
+    if (country.toUpperCase() == 'DE') {
+      return _validateGermany(input, state).$1;
+    }
     if (country.toUpperCase() != 'AT') {
       return const Invalid([
         ValidationIssue(IssueCode.taxNumberUnknownCountry,
@@ -57,36 +95,45 @@ class TaxNumber {
     }
     if (!luhnOk(compact)) {
       return const Invalid([
-        ValidationIssue(IssueCode.taxNumberBadChecksum,
-            'Tax number check digit is wrong.')
+        ValidationIssue(
+            IssueCode.taxNumberBadChecksum, 'Tax number check digit is wrong.')
       ]);
     }
     return Valid(compact);
   }
 
   /// True when [validate] returns [Valid].
-  static bool isValid(String input, {required String country}) =>
-      validate(input, country: country) is Valid;
+  static bool isValid(String input, {required String country, String? state}) =>
+      validate(input, country: country, state: state) is Valid;
 
-  /// Returns the nine bare digits. Throws [FormatException] if [input] is not
-  /// a valid tax number for [country].
-  static String normalize(String input, {required String country}) =>
-      switch (validate(input, country: country)) {
+  /// Returns the nine bare digits (Germany: the 13-digit ELSTER form). Throws
+  /// [FormatException] if [input] is not a valid tax number for [country].
+  static String normalize(String input,
+          {required String country, String? state}) =>
+      switch (validate(input, country: country, state: state)) {
         Valid(:final normalized) => normalized,
         Invalid(:final issues) => throw FormatException(issues.first.message),
       };
 
-  /// Returns the conventional `12-345/6789` form. Throws [FormatException] if
-  /// invalid.
-  static String format(String input, {required String country}) {
+  /// Returns the conventional `12-345/6789` form (Germany: the printed state
+  /// form, e.g. `198/815/08152`). Throws [FormatException] if invalid.
+  static String format(String input, {required String country, String? state}) {
+    if (country.toUpperCase() == 'DE') {
+      final (r, st) = _validateGermany(input, state);
+      return switch (r) {
+        Valid(:final normalized) => formatDe(normalized, st!),
+        Invalid(:final issues) => throw FormatException(issues.first.message),
+      };
+    }
     final n = normalize(input, country: country);
     return '${n.substring(0, 2)}-${n.substring(2, 5)}/${n.substring(5)}';
   }
 
   /// Like [format] but returns null instead of throwing on invalid input.
-  static String? tryFormat(String input, {required String country}) {
+  static String? tryFormat(String input,
+      {required String country, String? state}) {
     try {
-      return format(input, country: country);
+      return format(input, country: country, state: state);
     } on FormatException {
       return null;
     }
@@ -94,7 +141,19 @@ class TaxNumber {
 
   /// Parses [input] into a [TaxNumberInfo], or null when it is not a valid tax
   /// number for [country].
-  static TaxNumberInfo? parse(String input, {required String country}) {
+  static TaxNumberInfo? parse(String input,
+      {required String country, String? state}) {
+    if (country.toUpperCase() == 'DE') {
+      final (r, st) = _validateGermany(input, state);
+      if (r is! Valid) return null;
+      final n = r.normalized;
+      return TaxNumberInfo(
+        office: n.substring(0, 4),
+        number: n.substring(4),
+        checkDigit: n[12],
+        state: st,
+      );
+    }
     final r = validate(input, country: country);
     if (r is! Valid) return null;
     final n = r.normalized;
@@ -108,6 +167,13 @@ class TaxNumber {
   /// Describes a tax-number input field. [maxLength] is the length of the
   /// formatted text, separators included.
   static FieldDescriptor fieldDescriptor({String? country}) {
+    if (country != null && country.toUpperCase() == 'DE') {
+      return const FieldDescriptor(
+        keyboard: KeyboardType.digits,
+        maxLength: 13,
+        allowedChars: '0-9/-',
+      );
+    }
     if (country == null || country.toUpperCase() != 'AT') {
       return const FieldDescriptor(
         keyboard: KeyboardType.digits,
@@ -127,7 +193,9 @@ class TaxNumber {
   /// throws.
   static String formatPartial(String input, {String? country}) {
     final s = prepare(input, fieldDescriptor(country: country),
-        separators: '/-', maxSignificant: 9);
+        separators: '/-',
+        maxSignificant:
+            country != null && country.toUpperCase() == 'DE' ? 13 : 9);
     if (country == null || country.toUpperCase() != 'AT') return s;
     if (s.length <= 2) return s;
     if (s.length <= 5) return '${s.substring(0, 2)}-${s.substring(2)}';

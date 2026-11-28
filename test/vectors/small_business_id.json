@@ -1,0 +1,16 @@
+[
+  {"input": "AT-123456789-EX", "isValid": true, "normalized": "AT-123456789-EX", "country": "AT"},
+  {"input": "  AT-123456789-EX ", "isValid": true, "normalized": "AT-123456789-EX", "country": "AT"},
+  {"input": "AT-A1B2C3-EX", "isValid": true, "normalized": "AT-A1B2C3-EX", "country": "AT"},
+  {"input": "DE-1-EX", "isValid": true, "normalized": "DE-1-EX", "country": "DE"},
+  {"input": "AT-12345678901234567890-EX", "isValid": true, "normalized": "AT-12345678901234567890-EX", "country": "AT"},
+  {"input": "", "isValid": false, "code": "smallBusinessIdEmpty"},
+  {"input": "AT123456789-EX", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT-123456789-EXX", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "at-123456789-ex", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT-123456789-ex", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT--EX", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT-123456789012345678901-EX", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT-1234-56-EX", "isValid": false, "code": "smallBusinessIdBadFormat"},
+  {"input": "AT-123456789", "isValid": false, "code": "smallBusinessIdBadFormat"}
+]

@@ -157,12 +157,14 @@ void main() {
     for (final c in _load('tax_number.json')) {
       final input = c['input']! as String;
       final country = c['country']! as String;
+      final state = c['state'] as String?;
       _check('tax_number', c,
-          () => TaxNumber.validate(input, country: country),
-          () => TaxNumber.format(input, country: country));
+          () => TaxNumber.validate(input, country: country, state: state),
+          () => TaxNumber.format(input, country: country, state: state));
       if (c.containsKey('parse')) {
         test('tax_number parse: $input', () {
-          final info = TaxNumber.parse(input, country: country)!;
+          final info =
+              TaxNumber.parse(input, country: country, state: state)!;
           final p = c['parse']! as Map<String, Object?>;
           expect(info.office, p['office']);
           expect(info.number, p['number']);
@@ -288,6 +290,19 @@ void main() {
       final input = c['input']! as String;
       _check('voucher_code', c, () => VoucherCode.validate(input),
           () => VoucherCode.format(input));
+    }
+  });
+
+  group('small_business_id', () {
+    for (final c in _load('small_business_id.json')) {
+      final input = c['input']! as String;
+      _check('small_business_id', c, () => SmallBusinessId.validate(input),
+          () => SmallBusinessId.normalize(input));
+      if (c['isValid'] == true) {
+        test('small_business_id country: $input', () {
+          expect(SmallBusinessId.country(input), c['country']);
+        });
+      }
     }
   });
 

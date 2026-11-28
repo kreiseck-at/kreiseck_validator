@@ -104,7 +104,11 @@ enum IssueCode {
   taxNumberBadLength,
   taxNumberBadChecksum,
   taxNumberUnknownCountry,
+  taxNumberBadFormat,
   // gender
   genderEmpty,
   genderUnknown,
+  // small business id
+  smallBusinessIdEmpty,
+  smallBusinessIdBadFormat,
 }

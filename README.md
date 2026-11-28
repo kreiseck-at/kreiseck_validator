@@ -612,7 +612,8 @@ stable enums you can switch on and translate; the English `message` is only a de
 | `Gtin`       | ✅ | ✅ | ✅ | ✅ | ✅ | none (GS1 mod-10 is global) |
 | `SocialSecurityNumber` | ✅ | ✅ | ✅ | ✅ | ✅ | AT only; `country` required so others can follow |
 | `CompanyRegister` | ✅ | ✅ | ✅ | ✅ | ✅ | AT only; `country` required |
-| `TaxNumber`  | ✅ | ✅ | ✅ | ✅ | ✅ | AT only; `country` required |
+| `TaxNumber`  | ✅ | ✅ | ✅ | ✅ | ✅ | AT, DE; `country` required, DE state formats need `state` |
+| `SmallBusinessId` | ✅ | ✅ | – | – | – | `AT-…-EX` format, no check digit |
 
 ## 🪶 Zero dependencies, Apache-2.0
 
