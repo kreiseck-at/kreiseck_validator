@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.1
+
+**Birth date: typing digit by digit.** `BirthDate.formatPartial` now works
+part by part (day, month, year): a full day or month gets its dot before the
+next digit also after dots typed earlier. 0.17.0 inserted dots only into
+digits-only input, so typing `24121980` one key at a time ended as
+`24.121980` once the first dot was there. Still never pads or reorders.
+
 ## 0.17.0
 
 **Birth date.** New `BirthDate`: a date of birth typed as `DD.MM.YYYY` (day

@@ -686,5 +686,35 @@
   "options": {},
   "input": "ab24x12",
   "output": "24.12"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24.121980",
+  "output": "24.12.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24.1219",
+  "output": "24.12.19"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "241.",
+  "output": "24.1."
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24.12.19801",
+  "output": "24.12.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "..24",
+  "output": "24"
  }
 ]
