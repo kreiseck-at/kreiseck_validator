@@ -111,4 +111,11 @@ enum IssueCode {
   // small business id
   smallBusinessIdEmpty,
   smallBusinessIdBadFormat,
+
+  // birth date
+  birthDateEmpty,
+  birthDateBadFormat,
+  birthDateNotADate,
+  birthDateInFuture,
+  birthDateTooOld,
 }

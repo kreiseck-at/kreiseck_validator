@@ -6,6 +6,7 @@ import { prepare } from '../src/common/partial';
 import { Imei } from '../src/imei/index';
 import { Iccid } from '../src/iccid/index';
 import { VoucherCode } from '../src/voucher-code/index';
+import { BirthDate } from '../src/birth-date/index';
 import { Vin } from '../src/vin/index';
 import { Iban } from '../src/iban/index';
 import { CreditCard } from '../src/credit-card/index';
@@ -55,6 +56,7 @@ const types: Type[] = [
   { name: 'imei', descriptor: () => Imei.fieldDescriptor(), formatValid: Imei.tryFormat },
   { name: 'iccid', descriptor: () => Iccid.fieldDescriptor(), formatValid: Iccid.tryFormat },
   { name: 'voucher_code', descriptor: () => VoucherCode.fieldDescriptor(), formatValid: VoucherCode.tryFormat },
+  { name: 'birth_date', descriptor: () => BirthDate.fieldDescriptor(), formatValid: (v: string) => BirthDate.tryFormat(v) },
   { name: 'vin', descriptor: () => Vin.fieldDescriptor(), formatValid: Vin.tryFormat },
   { name: 'credit_card', descriptor: () => CreditCard.fieldDescriptor(), formatValid: CreditCard.tryFormat },
   { name: 'iban', descriptor: () => Iban.fieldDescriptor(), formatValid: Iban.tryFormat },
@@ -311,6 +313,8 @@ function descriptorForPartial(type: string, o: Options): FieldDescriptor {
       return Iccid.fieldDescriptor();
     case 'voucher_code':
       return VoucherCode.fieldDescriptor();
+    case 'birth_date':
+      return BirthDate.fieldDescriptor();
     case 'vin':
       return Vin.fieldDescriptor();
     case 'iban':
@@ -359,6 +363,8 @@ function partialForType(type: string, input: string, o: Options): string {
       return Iccid.formatPartial(input);
     case 'voucher_code':
       return VoucherCode.formatPartial(input);
+    case 'birth_date':
+      return BirthDate.formatPartial(input);
     case 'vin':
       return Vin.formatPartial(input);
     case 'iban':
@@ -458,6 +464,9 @@ function groupingSeparatorsOf(type: string, o: Options): string | null {
       return '/-';
     case 'voucher_code':
       return '-';
+    // BirthDate inserts the dots of DD.MM.YYYY; they are never content.
+    case 'birth_date':
+      return '.';
     default:
       return null; // imei, iccid, vin, email, url, host: never group.
   }

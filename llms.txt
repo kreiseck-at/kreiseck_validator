@@ -100,6 +100,9 @@ are named parameters, identical across all methods of a type.
   rejected.
 - `SmallBusinessId` — EU small-business ID `AT-<A-Z0-9, 1-20>-EX`, upper-case
   only, no check digit; `country(input)` gives the prefix.
+- `BirthDate({String? today})` — date of birth `DD.MM.YYYY` (one-digit day/month allowed) or ISO
+  `YYYY-MM-DD`; real date, not after `today`, at most 130 years back; normalizes to `YYYY-MM-DD`,
+  `format` gives `DD.MM.YYYY`.
 
 ### Input fields (TypeScript: `@kreiseck/validator/dom`)
 

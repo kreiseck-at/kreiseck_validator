@@ -69,6 +69,10 @@ describe('bundle isolation', () => {
     expect(() => readTransitiveClosure(resolve(DIST_DIR, 'gender/index.js'))).not.toThrow();
   });
 
+  it('the birth-date subpath is individually importable', () => {
+    expect(() => readTransitiveClosure(resolve(DIST_DIR, 'birth-date/index.js'))).not.toThrow();
+  });
+
   it('the small-business-id subpath is individually importable', () => {
     expect(() => readTransitiveClosure(resolve(DIST_DIR, 'small-business-id/index.js'))).not.toThrow();
   });

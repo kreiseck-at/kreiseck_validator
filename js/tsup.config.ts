@@ -21,6 +21,7 @@ export default defineConfig({
     'src/voucher-code/index.ts',
     'src/gender/index.ts',
     'src/small-business-id/index.ts',
+    'src/birth-date/index.ts',
     'src/mac-address/index.ts',
     'src/license-plate/index.ts',
     'src/vin/index.ts',

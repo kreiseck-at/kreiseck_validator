@@ -55,6 +55,7 @@ FieldDescriptor _descriptorFor(String type, Map<String, Object?> o) =>
       'imei' => Imei.fieldDescriptor(allowSv: o['allowSv'] as bool? ?? false),
       'iccid' => Iccid.fieldDescriptor(),
       'voucher_code' => VoucherCode.fieldDescriptor(),
+      'birth_date' => BirthDate.fieldDescriptor(),
       'vin' => Vin.fieldDescriptor(),
       'iban' => Iban.fieldDescriptor(country: o['country'] as String?),
       'credit_card' => CreditCard.fieldDescriptor(),
@@ -87,6 +88,7 @@ String _partialFor(String type, String input, Map<String, Object?> o) =>
         Imei.formatPartial(input, allowSv: o['allowSv'] as bool? ?? false),
       'iccid' => Iccid.formatPartial(input),
       'voucher_code' => VoucherCode.formatPartial(input),
+      'birth_date' => BirthDate.formatPartial(input),
       'vin' => Vin.formatPartial(input),
       'iban' => Iban.formatPartial(input, country: o['country'] as String?),
       'credit_card' => CreditCard.formatPartial(input),
@@ -290,6 +292,17 @@ void main() {
       final input = c['input']! as String;
       _check('voucher_code', c, () => VoucherCode.validate(input),
           () => VoucherCode.format(input));
+    }
+  });
+
+  group('birth_date', () {
+    for (final c in _load('birth_date.json')) {
+      final input = c['input']! as String;
+      final today =
+          ((c['options'] as Map?)?.cast<String, Object?>() ?? {})['today']
+              as String?;
+      _check('birth_date', c, () => BirthDate.validate(input, today: today),
+          () => BirthDate.format(input, today: today));
     }
   });
 
