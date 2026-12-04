@@ -85,18 +85,36 @@ function tryFormat(input: string, o: BirthDateOptions = {}): string | null {
   return validate(input, o).ok ? format(input, o) : null;
 }
 
-// Formats while typing. Keeps digits and dots only. Digits typed without dots
-// get the dots of DD.MM.YYYY inserted (at most 8 digits); typed dots are kept
-// as they are, cut before a third dot. Never pads or reorders, so every digit
-// of the output is a digit of the input in the same order. Idempotent.
+// Formats while typing, part by part (day up to 2 digits, month up to 2, year
+// up to 4). Keeps digits and dots only. A full day or month gets its dot
+// before the next digit, also after dots typed earlier; a typed dot ends a
+// non-empty day or month, an empty part ignores it, and a dot or a fifth digit
+// in the year ends the date. Never pads or reorders, so every digit of the
+// output is a digit of the input in the same order. Idempotent.
 function formatPartial(input: string): string {
-  const s = input.replace(/[^0-9.]/g, '');
-  if (!s.includes('.')) {
-    const g = s.slice(0, 8);
-    return [g.slice(0, 2), g.slice(2, 4), g.slice(4)].filter((p) => p.length > 0).join('.');
+  const max = [2, 2, 4];
+  let out = '';
+  let part = 0;
+  let len = 0;
+  for (const c of input.replace(/[^0-9.]/g, '')) {
+    if (c === '.') {
+      if (len === 0) continue;
+      if (part === 2) break;
+      out += '.';
+      part++;
+      len = 0;
+      continue;
+    }
+    if (len === max[part]) {
+      if (part === 2) break;
+      out += '.';
+      part++;
+      len = 0;
+    }
+    out += c;
+    len++;
   }
-  const third = s.split('.', 3).join('.').length;
-  return s.slice(0, third).slice(0, 10);
+  return out;
 }
 
 // Input characteristics of a date-of-birth field.

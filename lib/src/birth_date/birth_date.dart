@@ -129,23 +129,36 @@ class BirthDate {
         allowedChars: '0-9.',
       );
 
-  /// Formats while typing. Keeps digits and dots only. Digits typed without
-  /// dots get the dots of `DD.MM.YYYY` inserted (at most 8 digits); typed dots
-  /// are kept as they are, cut before a third dot. Never pads or reorders, so
-  /// every digit of the output is a digit of the input in the same order.
-  /// Idempotent. Never throws.
+  /// Formats while typing, part by part (day up to 2 digits, month up to 2,
+  /// year up to 4). Keeps digits and dots only. A full day or month gets its
+  /// dot before the next digit, also after dots typed earlier; a typed dot ends
+  /// a non-empty day or month, an empty part ignores it, and a dot or a fifth
+  /// digit in the year ends the date. Never pads or reorders, so every digit of
+  /// the output is a digit of the input in the same order. Idempotent. Never
+  /// throws.
   static String formatPartial(String input) {
-    final s = input.replaceAll(RegExp(r'[^0-9.]'), '');
-    if (!s.contains('.')) {
-      final g = s.length > 8 ? s.substring(0, 8) : s;
-      return [
-        if (g.isNotEmpty) g.substring(0, g.length < 2 ? g.length : 2),
-        if (g.length > 2) g.substring(2, g.length < 4 ? g.length : 4),
-        if (g.length > 4) g.substring(4),
-      ].join('.');
+    const max = [2, 2, 4];
+    final out = StringBuffer();
+    var part = 0;
+    var len = 0;
+    for (final c in input.replaceAll(RegExp(r'[^0-9.]'), '').split('')) {
+      if (c == '.') {
+        if (len == 0) continue;
+        if (part == 2) break;
+        out.write('.');
+        part++;
+        len = 0;
+        continue;
+      }
+      if (len == max[part]) {
+        if (part == 2) break;
+        out.write('.');
+        part++;
+        len = 0;
+      }
+      out.write(c);
+      len++;
     }
-    final parts = s.split('.');
-    final kept = (parts.length > 3 ? parts.sublist(0, 3) : parts).join('.');
-    return kept.length > 10 ? kept.substring(0, 10) : kept;
+    return out.toString();
   }
 }
