@@ -614,5 +614,77 @@
   },
   "input": "98-123/45609999",
   "output": "98-123/4560"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "",
+  "output": ""
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "2",
+  "output": "2"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24",
+  "output": "24"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "241",
+  "output": "24.1"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "2412",
+  "output": "24.12"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24121980",
+  "output": "24.12.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "241219801",
+  "output": "24.12.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24.12.1980",
+  "output": "24.12.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "1.2.1980",
+  "output": "1.2.1980"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "24. 12.",
+  "output": "24.12."
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "1.2.3.1980",
+  "output": "1.2.3"
+ },
+ {
+  "type": "birth_date",
+  "options": {},
+  "input": "ab24x12",
+  "output": "24.12"
  }
 ]

@@ -409,5 +409,15 @@
     "maxLength": 11,
     "example": "98-123/4560",
     "allowedChars": "0-9/-"
+  },
+  {
+    "type": "birth_date",
+    "options": {},
+    "keyboard": "digits",
+    "autofill": null,
+    "capitalization": "none",
+    "maxLength": 10,
+    "example": "24.12.1980",
+    "allowedChars": "0-9."
   }
 ]

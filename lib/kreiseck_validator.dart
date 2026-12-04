@@ -48,3 +48,4 @@ export 'src/vin/vin_info.dart';
 export 'src/voucher_code/voucher_code.dart';
 export 'src/gender/gender.dart';
 export 'src/small_business_id/small_business_id.dart';
+export 'src/birth_date/birth_date.dart';

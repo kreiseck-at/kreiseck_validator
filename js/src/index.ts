@@ -31,6 +31,8 @@ export type { IccidInfo } from './iccid/types';
 export { VoucherCode } from './voucher-code/index';
 export { Gender } from './gender/index';
 export { SmallBusinessId } from './small-business-id/index';
+export { BirthDate } from './birth-date/index';
+export type { BirthDateOptions } from './birth-date/index';
 export type { GenderCode, GenderLocale, GenderOption } from './gender/index';
 export { MacAddress } from './mac-address/index';
 export type { MacInfo, MacNotation, MacFormatOptions, MacAddressType } from './mac-address/types';

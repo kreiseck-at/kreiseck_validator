@@ -29,6 +29,7 @@ final List<_Type> _types = [
   _Type('imei', Imei.fieldDescriptor, Imei.tryFormat),
   _Type('iccid', Iccid.fieldDescriptor, Iccid.tryFormat),
   _Type('voucher_code', VoucherCode.fieldDescriptor, VoucherCode.tryFormat),
+  _Type('birth_date', BirthDate.fieldDescriptor, BirthDate.tryFormat),
   _Type('vin', Vin.fieldDescriptor, Vin.tryFormat),
   _Type('credit_card', CreditCard.fieldDescriptor, CreditCard.tryFormat),
   _Type('iban', Iban.fieldDescriptor, Iban.tryFormat),
@@ -96,6 +97,7 @@ FieldDescriptor _descriptorForPartial(String type, Map<String, Object?> o) =>
       'imei' => Imei.fieldDescriptor(allowSv: o['allowSv'] as bool? ?? false),
       'iccid' => Iccid.fieldDescriptor(),
       'voucher_code' => VoucherCode.fieldDescriptor(),
+      'birth_date' => BirthDate.fieldDescriptor(),
       'vin' => Vin.fieldDescriptor(),
       'iban' => Iban.fieldDescriptor(country: o['country'] as String?),
       'credit_card' => CreditCard.fieldDescriptor(),
@@ -129,6 +131,7 @@ String _partialForType(String type, String input, Map<String, Object?> o) =>
         Imei.formatPartial(input, allowSv: o['allowSv'] as bool? ?? false),
       'iccid' => Iccid.formatPartial(input),
       'voucher_code' => VoucherCode.formatPartial(input),
+      'birth_date' => BirthDate.formatPartial(input),
       'vin' => Vin.formatPartial(input),
       'iban' => Iban.formatPartial(input, country: o['country'] as String?),
       'credit_card' => CreditCard.formatPartial(input),
@@ -204,6 +207,8 @@ String? _groupingSeparatorsOf(String type, Map<String, Object?> o) =>
       // inserted by the grouping step and neither ever content.
       'tax_number' => '/-',
       'voucher_code' => '-',
+      // BirthDate inserts the dots of DD.MM.YYYY; they are never content.
+      'birth_date' => '.',
       _ => null, // imei, iccid, vin, bic, gtin, vat_id, email, url, host.
     };
 

@@ -21,7 +21,8 @@ export type IssueCode =
   | 'companyRegisterEmpty' | 'companyRegisterBadFormat' | 'companyRegisterBadChecksum' | 'companyRegisterUnknownCountry'
   | 'taxNumberEmpty' | 'taxNumberBadChars' | 'taxNumberBadLength' | 'taxNumberBadChecksum' | 'taxNumberUnknownCountry' | 'taxNumberBadFormat'
   | 'genderEmpty' | 'genderUnknown'
-  | 'smallBusinessIdEmpty' | 'smallBusinessIdBadFormat';
+  | 'smallBusinessIdEmpty' | 'smallBusinessIdBadFormat'
+  | 'birthDateEmpty' | 'birthDateBadFormat' | 'birthDateNotADate' | 'birthDateInFuture' | 'birthDateTooOld';
 
 export interface ValidationIssue { readonly code: IssueCode; readonly message: string }
 export interface Suggestion { readonly value: string; readonly reason: string }

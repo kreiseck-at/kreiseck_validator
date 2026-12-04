@@ -614,6 +614,7 @@ stable enums you can switch on and translate; the English `message` is only a de
 | `CompanyRegister` | ✅ | ✅ | ✅ | ✅ | ✅ | AT only; `country` required |
 | `TaxNumber`  | ✅ | ✅ | ✅ | ✅ | ✅ | AT, DE; `country` required, DE state formats need `state` |
 | `SmallBusinessId` | ✅ | ✅ | – | – | – | `AT-…-EX` format, no check digit |
+| `BirthDate` | ✅ | ✅ | ✅ | ✅ | ✅ | `DD.MM.YYYY` or ISO; option `today`, at most 130 years back |
 
 ## 🪶 Zero dependencies, Apache-2.0
 

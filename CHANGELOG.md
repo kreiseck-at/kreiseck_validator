@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.17.0
+
+**Birth date.** New `BirthDate`: a date of birth typed as `DD.MM.YYYY` (day
+and month may have one digit) or given as ISO `YYYY-MM-DD`. Valid when it is a
+real calendar date (29 February only in leap years), not after `today` and at
+most 130 years before it. Option `today` (`YYYY-MM-DD`) is the caller's current
+day, e.g. the day in Vienna on a server; without it the device's local date
+applies, no time-zone data is read. `normalize` returns `YYYY-MM-DD`, `format`
+`DD.MM.YYYY`; `isValid`, `validate`, `tryFormat`, `formatPartial` (inserts the
+dots in digits-only input, never pads or reorders) and `fieldDescriptor`
+(digits keyboard, 10 characters). New issue codes `birthDateEmpty`,
+`birthDateBadFormat`, `birthDateNotADate`, `birthDateInFuture`,
+`birthDateTooOld`. Dart and JS identical, vectors in
+`test/vectors/birth_date.json`, `format_partial.json` and
+`field_descriptor.json`.
+
 ## 0.16.0
 
 **Tax number Germany.** `TaxNumber` now takes `country: 'DE'`: the 13-digit
